@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* ---------- Tokens de diseño (Tailwind v4) ---------- */
+@theme {
+  --font-sans: "Inter Variable", Inter, -apple-system, "Segoe UI", sans-serif;
+
+  --color-rey: #1a3a8f;
+  --color-rey-d: #122a6b;
+  --color-rey-c: #3558cf;
+  --color-oro: #b8862b;
+  --color-tint: #eef2fc;
+  --color-tint2: #dde4f8;
+  --color-ink: #101828;
+  --color-ink2: #344054;
+  --color-ink3: #475467;
+  --color-mut: #667085;
+  --color-mut2: #98a2b3;
+  --color-line: #e6e9f0;
+  --color-line2: #f1f3f8;
+  --color-ok: #1a6b4f;
+  --color-bad: #b3261e;
+  --color-badb: #fceeed;
+  --color-soft: #fafbfd;
+  --color-pend: #d7def4;
+
+  --radius-ui: 3px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --shadow-modal: 0 20px 50px rgba(16, 24, 40, 0.26);
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-[12px] leading-[1.45] text-ink antialiased tabular-nums;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d3d8e3;
+    border-radius: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Etiqueta pequeña en mayúsculas, usada en toda la interfaz. */
+@utility lbl {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mut2);
+}
+
+/* ---------- Tablas densas (columnas fijas, estados por celda) ---------- */
+@layer components {
+  /* Matriz de pagos */
+  table.mx {
+    @apply w-full border-separate border-spacing-0 text-[10.5px];
+  }
+  table.mx th,
+  table.mx td {
+    @apply p-0 whitespace-nowrap;
+  }
+  table.mx thead th {
+    @apply sticky top-0 z-[12] border-b border-line bg-white px-[7px] py-[9px] text-right text-[8.5px] font-semibold tracking-[.11em] text-mut uppercase;
+  }
+  table.mx th.px,
+  table.mx td.px {
+    @apply sticky left-0 z-[8] border-r border-line bg-white px-[10px] py-[6px] text-left;
+  }
+  table.mx thead th.px {
+    @apply z-[14] min-w-[152px];
+  }
+  table.mx td {
+    @apply border-b border-line2 text-right;
+  }
+  table.mx td.n {
+    @apply px-2 py-[7px];
+  }
+  table.mx tbody tr:hover td {
+    background: #fcfdff;
+  }
+  table.mx th.tf,
+  table.mx td.tf {
+    @apply border-r border-line bg-[#fbfcfe];
+  }
+  table.mx tfoot td {
+    @apply border-t border-line bg-[#fbfcfe] px-[7px] py-2 text-right text-[10px] font-semibold;
+  }
+  table.mx tfoot td.px {
+    @apply text-left text-[8.5px] tracking-[.12em] text-mut uppercase;
+  }
+  table.mx tfoot tr.gt td {
+    @apply bg-tint text-[11px] font-bold text-rey;
+    border-top: 1.5px solid var(--color-rey);
+  }
+  table.mx th .mb {
+    @apply rounded-[2px] border border-tint2 bg-tint px-1 py-px text-[8px] font-semibold tracking-[.06em] text-rey opacity-0;
+  }
+  table.mx th:hover .mb,
+  table.mx th .mb:focus-visible {
+    opacity: 1;
+  }
+  table.mx .rowact {
+    @apply inline-flex gap-[3px] opacity-0;
+  }
+  table.mx tr:hover .rowact,
+  table.mx .rowact:focus-within {
+    opacity: 1;
+  }
+
+  /* Celda de un mes */
+  .cw {
+    @apply flex items-center gap-1 rounded-[2px] px-[5px] py-[3px];
+  }
+  .cell {
+    @apply relative block w-full rounded-[2px] px-[7px] py-[6px] text-right text-[10.5px] font-medium tracking-[.01em] text-ink2;
+  }
+  .cw .cell {
+    @apply flex-1 p-[3px];
+  }
+  button.cell:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-rey-c);
+  }
+  .cell.e {
+    @apply font-normal text-[#d0d5dd];
+  }
+  .cell.tot {
+    @apply bg-transparent pl-2 font-bold text-ink;
+  }
+  button.cell.tot:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-oro);
+  }
+  .cell .sub {
+    @apply mt-px block text-[7.5px] font-medium tracking-[.07em] text-mut2 not-italic;
+  }
+  .ck {
+    @apply inline-flex size-[14px] flex-none items-center justify-center rounded-[3px] border border-[#dce1ea] bg-white text-[8px] leading-none text-transparent;
+  }
+  button.ck:hover {
+    @apply border-rey-c text-[#bac4da];
+  }
+  .ckx {
+    @apply w-[14px] flex-none;
+  }
+  .nb {
+    @apply inline-flex size-[15px] flex-none items-center justify-center rounded-[3px] border border-rey-c bg-tint text-[8px] font-bold text-rey;
+  }
+  button.nb:hover {
+    @apply bg-rey text-white;
+  }
+  /* pagado */
+  td.cd.pg .cw {
+    @apply bg-tint;
+  }
+  td.cd.pg .cell {
+    @apply font-semibold text-rey;
+  }
+  td.cd.pg .ck {
+    @apply border-rey-c bg-rey-c text-white;
+  }
+  /* vencido */
+  td.cd.vn .cw {
+    box-shadow: inset 2px 0 0 #e4a6a1;
+  }
+  td.cd.vn .cell {
+    @apply font-semibold text-bad;
+  }
+  td.cd.vn .ck {
+    border-color: #e4a6a1;
+  }
+  /* con rubros: saldo disponible / excedido */
+  td.cd.rb .cw {
+    background: #f6f9fe;
+    box-shadow: inset 2px 0 0 var(--color-rey-c);
+  }
+  td.cd.ex .cw {
+    background: var(--color-badb);
+    box-shadow: inset 2px 0 0 var(--color-bad);
+  }
+  td.cd.ex .cell {
+    @apply font-bold text-bad;
+  }
+
+  /* Tabla de registros (gastos, resúmenes) */
+  table.gx {
+    @apply w-full border-collapse text-[10.5px];
+  }
+  table.gx th {
+    @apply border-b border-line px-[10px] py-[9px] text-left text-[8.5px] font-semibold tracking-[.11em] whitespace-nowrap text-mut uppercase;
+  }
+  table.gx th.r,
+  table.gx td.r {
+    text-align: right;
+  }
+  table.gx td {
+    @apply border-b border-line2 px-[10px] py-[7px] align-middle;
+  }
+  table.gx tbody tr:hover {
+    background: #fcfdff;
+  }
+  table.gx tfoot td {
+    @apply border-t border-line bg-[#fbfcfe] px-[10px] py-[9px] font-bold;
+  }
+  table.gx input,
+  table.gx select {
+    @apply h-7 w-full rounded-[2px] border border-line bg-white px-[7px] text-[10.5px] tracking-[.03em] uppercase;
+  }
+  table.gx input:focus,
+  table.gx select:focus {
+    @apply border-rey-c outline-none;
+    box-shadow: 0 0 0 2px var(--color-tint);
+  }
+  table.gx tr.addg td {
+    @apply bg-soft;
+  }
+}
